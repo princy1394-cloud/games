@@ -1,0 +1,16 @@
+<!-- Reaction test game: trimmed -->
+<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Reaction Test</title></head><body>
+<h1>Reaction Master</h1>
+<p>Score: <span id="score">0</span> | Time: <span id="time">10</span>s</p>
+<button id="start-btn" onclick="startGame()">Start Game</button>
+<div id="box" style="width:80px;height:80px;background:#ff4757;position:absolute;display:none"></div>
+<script>
+let score=0,timeLeft=10,gameActive=false;
+const box=document.getElementById('box'),scoreDisplay=document.getElementById('score'),timeDisplay=document.getElementById('time'),startBtn=document.getElementById('start-btn');
+function startGame(){score=0;timeLeft=10;gameActive=true;scoreDisplay.innerText=score;timeDisplay.innerText=timeLeft;startBtn.style.display='none';box.style.display='block';moveBox();const t=setInterval(()=>{timeLeft--;timeDisplay.innerText=timeLeft;if(timeLeft<=0){clearInterval(t);endGame();}},1000);}
+function moveBox(){const x=Math.random()*(window.innerWidth-100);const y=Math.random()*(window.innerHeight-200)+100;box.style.left=x+'px';box.style.top=y+'px';box.style.backgroundColor=`hsl(${Math.random()*360},70%,50%)`;}
+function hit(){if(gameActive){score++;scoreDisplay.innerText=score;moveBox();}}
+function endGame(){gameActive=false;box.style.display='none';startBtn.style.display='inline-block';startBtn.innerText='Play Again';alert('Game Over! Score: '+score);}
+box.addEventListener('click',hit);
+</script>
+</body></html>
